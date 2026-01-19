@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Autonomous College Result Preview</title>
+
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      :root {
+        --page-top: 5mm;
+        --page-bottom: 5mm;
+        --page-left: 5mm;
+        --page-right: 5mm;
+
+        --font-main: 13px;
+        --font-table: 12px;
+        --font-summary: 11px;
+      }
+
+      * {
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-sizing: border-box;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Times New Roman", serif;
+        font-size: var(--font-main);
+      }
+
+      /* ===============================
+         OUTER BORDER WRAPPER
+      ================================ */
+      .marksheet-outer {
+        margin-top: var(--page-top);
+        margin-bottom: var(--page-bottom);
+        margin-left: var(--page-left);
+        margin-right: var(--page-right);
+
+        width: calc(210mm - var(--page-left) - var(--page-right));
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background: #f7f7f7;
+      }
+      .marksheet-inner {
+        width: 100%;
+        height: 100%;
+        border: 1px solid #000;
+        padding: 2mm;
+        background: #fff;
+        box-sizing: border-box;
+      }
+
+      /* ===============================
+         AUTONOMOUS MARKSHEET HEADER
+      ================================ */
+      .marksheet-header {
+        text-align: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #1d4ed8; /* blue line */
+      }
+
+      .marksheet-header .header-title h1 {
+        font-size: 20px;
+        font-weight: bold;
+        color: #111827; /* dark gray */
+        margin: 0;
+      }
+
+      .marksheet-header .header-subtitle h2 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1d4ed8; /* blue for emphasis */
+        margin: 4px 0 0 0;
+      }
+
+      .marksheet-header .header-info {
+        font-size: 11px;
+        color: #4b5563;
+        margin-top: 4px;
+      }
+
+      .marksheet-header .header-info .font-semibold {
+        font-weight: 600;
+      }
+
+      .info-box {
+        margin-top: 8px;
+      }
+
+      .info-box .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        margin: 0 3px;
+      }
+
+      .divider {
+        border-bottom: 0.6px dashed #000;
+        margin: 4px 0;
+      }
+
+      .marks-table-wrapper {
+        margin-top: 8px;
+      }
+
+      .marks-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--font-table);
+      }
+
+      .marks-table th,
+      .marks-table td {
+        border: 0.6px solid #000;
+        padding: 3px 4px;
+        text-align: center;
+      }
+
+      .left {
+        text-align: left;
+      }
+
+      .result-summary-wrapper {
+        margin-top: 10px;
+      }
+
+      .result-summary {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--font-summary);
+      }
+
+      .result-summary td {
+        border: 0.6px solid #000;
+        padding: 4px;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .right {
+        text-align: right;
+      }
+
+      .bold {
+        font-weight: bold;
+      }
+
+      .link {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="marksheet-outer">
+      <div class="marksheet-inner">
+        <!-- ===============================
+             AUTONOMOUS COLLEGE HEADER
+        ================================ -->
+        <div class="marksheet-header">
+          <div class="header-title">
+            <h1>GRAMIN TECHNICAL AND MANAGEMENT CAMPUS (AUTONOMOUS)</h1>
+          </div>
+          <div class="header-subtitle">
+            <h2>STATEMENT OF MARKS</h2>
+          </div>
+          <div class="header-info">
+            <div class="font-semibold">Vishnupuri, Nanded</div>
+          </div>
+        </div>
+
+        <!-- ===============================
+             INFO BOX
+        ================================ -->
+        <div class="info-box">
+          <div class="row">
+            <div><b>MR./MS. &nbsp;&nbsp;&nbsp;</b> {{studentName}}</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row multi">
+            <div><b>ENROLLMENT NO. &nbsp;</b> {{enrollmentNumber}}</div>
+            <div><b>EXAMINATION &nbsp;</b> {{examination}}</div>
+            <div><b>SEAT NO.&nbsp; </b> {{seatNumber}}</div>
+            <div><b>{{semester}} &nbsp;SEMESTER</b></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <div><b>COURSE&nbsp;</b> Diploma In {{branch}}</div>
+          </div>
+
+          <div class="divider"></div>
+        </div>
+
+        <!-- ===============================
+             MARKS TABLE
+        ================================ -->
+        <div class="marks-table-wrapper">
+          <table class="marks-table">
+            <thead>
+              <tr>
+                <th rowspan="3" class="left">TITLE OF SUBJECTS</th>
+
+                <th colspan="6">THEORY</th>
+                <th colspan="4">PRACTICALS</th>
+                <th colspan="2" rowspan="2">SLA</th>
+
+                <th rowspan="3">CREDITS</th>
+              </tr>
+
+              <tr>
+                <th colspan="2">FA-TH</th>
+                <th colspan="2">SA-TH</th>
+                <th colspan="2">TOTAL</th>
+
+                <th colspan="2">FA-PR</th>
+                <th colspan="2">SA-PR</th>
+              </tr>
+
+              <tr>
+                <th>MAX</th>
+                <th>OBT</th>
+                <th>MAX</th>
+                <th>OBT</th>
+                <th>MAX</th>
+                <th>OBT</th>
+
+                <th>MAX</th>
+                <th>OBT</th>
+                <th>MAX</th>
+                <th>OBT</th>
+
+                <th>MAX</th>
+                <th>OBT</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {{subjects}}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ===============================
+             RESULT SUMMARY
+        ================================ -->
+        <div class="result-summary-wrapper">
+          <table class="result-summary">
+            <tr>
+              <td rowspan="3" colspan="2" class="left">
+                <b>DATE :</b>&nbsp; {{declaredOn}}
+              </td>
+
+              <td rowspan="3" colspan="2" class="center">
+                This Marksheet is Downloaded from Internet
+              </td>
+
+              <td class="center">
+                <b>TOTAL MAX.<br />MARKS</b>
+              </td>
+              <td class="center">
+                <b>TOTAL MARKS<br />OBTAINED</b>
+              </td>
+              <td class="center">
+                <b>PERCENTAGE<br />%</b>
+              </td>
+              <td class="center"><b>TOTAL CREDIT</b></td>
+            </tr>
+
+            <tr>
+              <td class="center">{{totals.maxMarks}}</td>
+              <td class="center">{{totals.obtainedMarks}}</td>
+              <td class="center">{{totals.percentage}}</td>
+              <td class="center">{{totals.obtainedCredits}}</td>
+            </tr>
+
+            <tr>
+              <td colspan="4" class="center bold">{{resultStatus}}</td>
+            </tr>
+
+            <!-- Instructions, abbreviations, etc. -->
+            <tr>
+              <td colspan="8" class="center bold">INSTRUCTIONS</td>
+            </tr>
+
+            <tr>
+              <td colspan="4" class="left">
+                1. Report Discrepancy in this certificate to Head of the
+                institution.
+              </td>
+              <td colspan="4" class="left">
+                2. This certificate of marks is issued as per prevailing rules
+                and regulations of the autonomous college.
+              </td>
+            </tr>
+
+            <tr>
+              <td colspan="4" class="left">
+                3. Eligibility for III semester is based on total number of
+                failure subjects in previous semesters.
+              </td>
+              <td colspan="4" class="left">
+                4. Candidate is eligible for admission to higher semesters only
+                if all previous requirements are satisfied.
+              </td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="left">
+                5. Class awarded for Diploma is based on aggregate marks
+                obtained in pre-final & final semester.
+              </td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="center bold">ABBREVIATION DETAILS</td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">TH - Theory</td>
+              <td class="left" colspan="2">MAX - Maximum Marks</td>
+              <td class="left" colspan="2">AB - Absent</td>
+              <td colspan="2" class="left">
+                WFLS - With Held On account of Lower Semester Pending
+              </td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">PR - Practical</td>
+              <td class="left" colspan="2">OBT - Obtained Marks</td>
+              <td class="left" colspan="2">EX - Exemption</td>
+              <td colspan="2" class="left">
+                WFLY - With Held On account of Lower Year Pending
+              </td>
+            </tr>
+            <tr>
+              <td class="left" colspan="2">FA - Formative Assessment</td>
+              <td class="left" colspan="2">@ - Condoned Marks</td>
+              <td class="left" colspan="2">LSP - Lower Semester Pending</td>
+              <td colspan="2" class="left">CON - Condoned</td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">SA - Summative Assessment</td>
+              <td class="left" colspan="2">* - Failure Marks</td>
+              <td class="left" colspan="2">PLY - Pending Lower Year</td>
+              <td colspan="2" class="left">% - Percentage of Marks</td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">SLA - Self Learning Assessment</td>
+              <td class="left" colspan="2"># - Carry Forward Marks</td>
+              <td colspan="4" class="left">A.T.K.T. - Allowed to Keep Term</td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="left">
+                Minimum 40% of Maximum marks required to pass in respective
+                passing head separately
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4" class="left">
+                Result Declared On :- &nbsp;&nbsp;{{declaredOn}}<br />
+              </td>
+              <td colspan="4" class="center">
+                <b>This Marksheet is Downloaded from Internet</b>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

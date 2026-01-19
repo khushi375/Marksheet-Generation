@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MSBTE Result Preview</title>
+
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      :root {
+        --page-top: 40mm;
+        --page-bottom: 10mm;
+        --page-left: 6mm;
+        --page-right: 6mm;
+
+        --font-main: 13px;
+        --font-table: 12px;
+        --font-summary: 11px;
+      }
+
+      * {
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-sizing: border-box;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Times New Roman", serif;
+        font-size: var(--font-main);
+      }
+
+      /* ===============================
+         OUTER BORDER WRAPPER
+      ================================ */
+      .marksheet-outer {
+        margin-top: var(--page-top);
+        margin-bottom: var(--page-bottom);
+        margin-left: var(--page-left);
+        margin-right: var(--page-right);
+
+        width: calc(210mm - var(--page-left) - var(--page-right));
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background: #f7f7f7;
+      }
+      .marksheet-inner {
+        width: 100%;
+        height: 100%;
+        /* border: 1px solid #000; */
+        padding: 2mm;
+        background: #fff;
+        box-sizing: border-box;
+      }
+
+      h1 {
+        font-size: 20px;
+        text-align: center;
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 16px;
+        text-align: center;
+        margin: 4px 0 0 0;
+      }
+
+      .info-box {
+        margin-top: 8px;
+      }
+
+      .info-box .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        margin: 0 3px;
+      }
+
+      .divider {
+        border-bottom: 0.6px dashed #000;
+        margin: 4px 0;
+      }
+
+      .marks-table-wrapper {
+        margin-top: 8px;
+      }
+
+      .marks-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--font-table);
+      }
+
+      .marks-table th,
+      .marks-table td {
+        border: 0.6px solid #000;
+        padding: 3px 4px;
+        text-align: center;
+      }
+
+      .left {
+        text-align: left;
+      }
+
+      .result-summary-wrapper {
+        margin-top: 10px;
+      }
+
+      .result-summary {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--font-summary);
+      }
+
+      .result-summary td {
+        border: 0.6px solid #000;
+        padding: 4px;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .right {
+        text-align: right;
+      }
+
+      .bold {
+        font-weight: bold;
+      }
+
+      .link {
+        text-decoration: underline;
+      }
+
+      .signature-section {
+        margin-top: 5mm; /* space from content above */
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 20mm;
+      }
+
+      .signature-box {
+        width: 40%;
+        text-align: center;
+
+        font-size: 11px;
+      }
+
+      .signature-line {
+        margin-top: 25mm;
+        border-top: 0.6px solid #000;
+        padding-top: 2mm;
+        font-weight: bold;
+      }
+
+      .seal-box {
+        width: 30%;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="marksheet-outer">
+      <div class="marksheet-inner">
+        <div class="info-box">
+          <div class="row">
+            <div><b>MR./MS. &nbsp;&nbsp;&nbsp;</b> {{studentName}}</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row multi">
+            <div><b>ENROLLMENT NO. &nbsp;</b> {{enrollmentNumber}}</div>
+            <div><b>EXAMINATION &nbsp;</b> {{examination}}</div>
+            <div><b>SEAT NO.&nbsp; </b> {{seatNumber}}</div>
+            <div><b>{{semester}} &nbsp;SEMESTER</b></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <div><b>COURSE&nbsp;</b> Diploma In {{branch}}</div>
+          </div>
+
+          <div class="divider"></div>
+        </div>
+
+        <div class="marks-table-wrapper">
+          <table class="marks-table">
+            <thead>
+              <tr>
+                <th rowspan="3" class="left">TITLE OF SUBJECTS</th>
+
+                <th colspan="6">THEORY</th>
+                <th colspan="4">PRACTICALS</th>
+                <th colspan="2" rowspan="2">SLA</th>
+
+                <th rowspan="3">CREDITS</th>
+              </tr>
+
+              <tr>
+                <th colspan="2">FA-TH</th>
+                <th colspan="2">SA-TH</th>
+                <th colspan="2">TOTAL</th>
+
+                <th colspan="2">FA-PR</th>
+                <th colspan="2">SA-PR</th>
+              </tr>
+
+              <tr>
+                <!-- THEORY -->
+                <th>MAX</th>
+                <th>OBT</th>
+                <th>MAX</th>
+                <th>OBT</th>
+                <th>MAX</th>
+                <th>OBT</th>
+
+                <!-- PRACTICAL -->
+                <th>MAX</th>
+                <th>OBT</th>
+                <th>MAX</th>
+                <th>OBT</th>
+
+                <!-- SLA -->
+                <th>MAX</th>
+                <th>OBT</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {{subjects}}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-summary-wrapper">
+          <table class="result-summary">
+            <tr>
+              <td rowspan="3" colspan="2" class="left">
+                <b>DATE :</b>&nbsp; {{declaredOn}}
+              </td>
+
+              <td rowspan="3" colspan="2" class="center">
+                This Marksheet is Downloaded from Internet
+              </td>
+
+              <td class="center">
+                <b>TOTAL MAX.<br />MARKS</b>
+              </td>
+              <td class="center">
+                <b>TOTAL MARKS<br />OBTAINED</b>
+              </td>
+              <td class="center">
+                <b>PERCENTAGE<br />%</b>
+              </td>
+              <td class="center"><b>TOTAL CREDIT</b></td>
+            </tr>
+
+            <tr>
+              <td class="center">{{totals.maxMarks}}</td>
+              <td class="center">{{totals.obtainedMarks}}</td>
+              <td class="center">{{totals.percentage}}</td>
+              <td class="center">{{totals.obtainedCredits}}</td>
+            </tr>
+
+            <tr>
+              <td colspan="4" class="center bold">{{resultStatus}}</td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="center bold">INSTRUCTIONS</td>
+            </tr>
+
+            <tr>
+              <td colspan="4" class="left">
+                1. Report Discrepancy in this certificate to Head of the
+                institution.
+              </td>
+              <td colspan="4" class="left">
+                2. This certificate of marks is issued as per prevailing rules
+                and regulations of MSBTE at the time of this exam.
+              </td>
+            </tr>
+
+            <tr>
+              <td colspan="4" class="left">
+                3. Eligibility for III semester is based on total number of
+                failure subjects in I & II semesters taken together.
+              </td>
+              <td colspan="4" class="left">
+                4. Candidate is eligible for admission to V/VII Semester only if
+                he/she is fully passed in I & II / III & IV semesters & availed
+                benefit of A.T.K.T./PASS at III & IV / V & VI semesters taken
+                together respectively.
+              </td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="left">
+                5. Class awarded for Diploma is based on aggregate marks
+                obtained in pre-final & final semester.
+              </td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="center bold">ABBREVIATION DETAILS</td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">TH - Theory</td>
+              <td class="left" colspan="2">MAX - Maximum Marks</td>
+              <td class="left" colspan="2">AB - Absent</td>
+              <td colspan="2" class="left">
+                WFLS - With Held On account of Lower Semester Pending
+              </td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">PR - Practical</td>
+              <td class="left" colspan="2">OBT - Obtained Marks</td>
+              <td class="left" colspan="2">EX - Exemption</td>
+              <td colspan="2" class="left">
+                WFLY - With Held On account of Lower Year Pending
+              </td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">FA - Formative Assessment</td>
+              <td class="left" colspan="2">@ - Condoned Marks</td>
+              <td class="left" colspan="2">LSP - Lower Semester Pending</td>
+              <td colspan="2" class="left">CON - Condoned</td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">SA - Summative Assessment</td>
+              <td class="left" colspan="2">* - Failure Marks</td>
+              <td class="left" colspan="2">PLY - Pending Lower Year</td>
+              <td colspan="2" class="left">% - Percentage of Marks</td>
+            </tr>
+
+            <tr>
+              <td class="left" colspan="2">SLA - Self Learning Assessment</td>
+              <td class="left" colspan="2"># - Carry Forward Marks</td>
+              <td colspan="4" class="left">A.T.K.T. - Allowed to Keep Term</td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="left">
+                Minimum 40% of Maximum marks required to pass in respective
+                passing head separately
+              </td>
+            </tr>
+
+            <tr>
+              <td colspan="8" class="left">
+                Result Declared On :- &nbsp;&nbsp;{{declaredOn}}<br />
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="signature-section">
+          <!-- Controller of Examination -->
+          <div class="signature-box">
+            <div class="signature-line">CONTROLLER OF EXAMINATION</div>
+          </div>
+
+          <!-- College Seal -->
+          <!-- <div class="seal-box">SEAL OF COLLEGE</div> -->
+
+          <!-- Principal -->
+          <div class="signature-box">
+            <div class="signature-line">PRINCIPAL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
